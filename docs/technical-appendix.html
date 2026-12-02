@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical appendix · Migrant Digital Service Playbook</title>
+<meta name="description" content="A practical guide to improving migrant services: decisions, pilots, coordination, and reliable delivery.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/styles.css">
+<script defer src="assets/site.js"></script></head>
+<body><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="index.html">Migrant Digital Service <span class="accent">Playbook</span></a>
+<nav aria-label="Quick links"><a href="glossary.html">Glossary</a><a href="plataforma.html">Examples and tools</a></nav></header>
+<div class="site-layout"><aside class="sidebar"><details class="chapter-menu" open><summary>Browse the playbook</summary>
+      <nav aria-label="Playbook"><p class="nav-label">Start here</p><a href="index.html">About this playbook</a>
+      <p class="nav-label">The nine modules</p><a href="module-1.html"><span class="chapter-no">01</span><span>Understand where services break down</span></a><a href="module-2.html"><span class="chapter-no">02</span><span>Assess readiness and set priorities</span></a><a href="module-3.html"><span class="chapter-no">03</span><span>Improve intake</span></a><a href="module-4.html"><span class="chapter-no">04</span><span>Choose a case management system</span></a><a href="module-5.html"><span class="chapter-no">05</span><span>Run a pilot and learn</span></a><a href="module-6.html"><span class="chapter-no">06</span><span>Design with service users</span></a><a href="module-7.html"><span class="chapter-no">07</span><span>Coordinate across agencies</span></a><a href="module-8.html"><span class="chapter-no">08</span><span>Decide how to expand</span></a><a href="module-9.html"><span class="chapter-no">09</span><span>Keep the service safe and reliable</span></a><p class="nav-label">Supporting material</p>
+      <a href="technical-appendix.html" aria-current="page">Technical appendix</a><a href="glossary.html">Glossary</a><a href="resources.html">Resources</a><a href="plataforma.html">Examples and tools</a>
+      <p class="nav-label">Working draft</p><a href="open-questions.html">Author questions</a></nav></details></aside>
+<main id="main" tabindex="-1"><p class="eyebrow">Supporting material <span>Working draft · December 2026</span></p>
+<article class="prose"><h1 id="technical-appendix">Technical Appendix</h1>
+<p>This appendix is for the people who build, configure, secure, and operate the service. Use it with <a href="module-9.html">Module 9</a>, which sets out the decisions service leaders need to make. The practices below are a starting point for implementation and review, not a certification or a universal compliance standard.</p>
+<p>The former Module 9's engineering guidance is consolidated here, alongside the technical data-sharing material from Module 4. The original draft remains available in the source package for comparison.</p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#a1">A1 Records and exchange between systems</a></li>
+<li><a href="#a2">A2 Version control and review</a></li>
+<li><a href="#a3">A3 Testing and release</a></li>
+<li><a href="#a4">A4 Performance and monitoring</a></li>
+<li><a href="#a5">A5 Incident response and recovery</a></li>
+<li><a href="#a6">A6 Authentication and access</a></li>
+<li><a href="#a7">A7 Sensitive data and secrets</a></li>
+<li><a href="#a8">A8 Vulnerabilities and dependencies</a></li>
+<li><a href="#controls-checklist">Controls checklist</a></li>
+</ul>
+<p><a id="a1"></a></p>
+<h2 id="a1-records-and-exchange-between-systems">A1 Records and Exchange Between Systems</h2>
+<p>Document the distinction between a person, a household, a service episode, and a legal or administrative case. Specify how records relate, which system maintains each field, and how corrections reach other systems.</p>
+<p>Record matching needs a procedure for uncertain matches and errors. Similar names or dates of birth do not establish that two records refer to the same person. Review possible matches before taking consequential action, and provide a route for correcting wrongly linked records. Local identifiers need clear scope and ownership. Biometrics introduce additional protection and exclusion questions and should not be a default answer to missing identity documents.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Exchange method</th>
+<th>Use and tradeoff</th>
+<th>Questions to resolve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Periodic file exchange</td>
+<td>Useful for scheduled updates; information can become outdated between transfers</td>
+<td>How are files encrypted, transferred, checked, retained, and deleted? Who resolves failed or duplicate imports?</td>
+</tr>
+<tr>
+<td>API</td>
+<td>A defined interface for requests and responses; can support frequent updates but creates dependencies</td>
+<td>Who authenticates requests? What access is allowed? What happens if the other system is unavailable or changes its interface?</td>
+</tr>
+<tr>
+<td>Shared database access</td>
+<td>Can connect systems closely but couples access and changes to the same data structures</td>
+<td>How are permissions separated? Can one team's changes break another service? Who approves and audits access?</td>
+</tr>
+</tbody>
+</table></div>
+<p>No method is inherently low-risk. Assess the information exposed, access controls, transfer process, and consequences of failure. Agree on definitions, permitted uses, correction, and retention before implementing an exchange. Minimize the information returned by each request.</p>
+<h2 id="a2-version-control-and-review">A2 Version Control and Review</h2>
+<p><a id="a2"></a></p>
+<p>Store application code and non-secret infrastructure configuration in a shared repository. Keep a record of what changed, why, and who reviewed it. Protect the main branch and require a second person to review routine changes before they are merged.</p>
+<p>Include environment-variable names and safe configuration templates when useful; keep secret values out of the repository and its history. Do not make undocumented changes directly to the live service. Define a controlled emergency procedure with approval, a record of the change, and follow-up review.</p>
+<p>A reviewer should ask whether the change meets the requirement, handles unusual inputs, could break related work, exposes sensitive data, or makes the service harder to use. Automate routine checks so review can focus on behavior and risk.</p>
+<p><strong>Optional code example:</strong> the <a href="https://github.com/gutsiak-tech/plataforma/blob/5e518969643450355377807dfaf9d367dab5acf3/services/web-frontend/src/lib/api/client.ts">Plataforma frontend API client</a> offers a concrete place to examine requests and response validation. Trace one measure from the requested fields to its display, including missing-data handling. The <a href="plataforma.html#assess-the-source-code">example page</a> explains the data-access and reuse questions; this reference is not a security assessment of the project.</p>
+<h2 id="a3-testing-and-release">A3 Testing and Release</h2>
+<p><a id="a3"></a></p>
+<p>Use several types of tests:</p>
+<ul>
+<li><strong>Unit tests</strong> check a small function, such as validation of a required field.</li>
+<li><strong>Integration tests</strong> check connected components, such as saving an application and issuing a confirmation.</li>
+<li><strong>End-to-end tests</strong> check a complete task, such as submitting an application and finding it in the staff view.</li>
+<li><strong>Usability and accessibility testing</strong> examine whether people can understand and complete tasks with the devices and assistance they use.</li>
+</ul>
+<p>Automated and manual checks serve different purposes. Automate repeatable checks of important behavior; use human judgment for usability, accessibility, and exploration of unexpected situations. Tests reduce risk but cannot prove that a system has no defects.</p>
+<p>Continuous integration, or CI, automatically builds and tests proposed changes. Continuous delivery prepares tested changes for release, which may still require approval. Continuous deployment releases changes automatically after the configured checks. Failed tests block merging or release only when those rules have been configured. <a href="https://docs.github.com/en/actions/get-started/understand-github-actions">GitHub Actions documentation</a> illustrates these mechanisms.</p>
+<p>Use a separate staging environment to test changes under conditions that resemble production. Prefer synthetic or appropriately protected test data. Release in small increments and monitor the important workflows afterward.</p>
+<p>Before release, define how the service will recover. Restoring old application code may not undo database changes or external actions. Check compatibility and plan a rollback, a forward correction, or data restoration as appropriate. Rehearse the chosen procedure. <a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/ops04.html">AWS guidance on deployment risks</a> provides implementation examples; its products are not required to apply the principles.</p>
+<h2 id="a4-performance-and-monitoring">A4 Performance and Monitoring</h2>
+<p><a id="a4"></a></p>
+<p>Test expected demand and plausible peaks before launch or expansion, including document uploads and partner-system delays. Measure response time, error rates, and successful completion of critical tasks. A service being reachable does not mean people can submit an application.</p>
+<p>Monitor partner dependencies and decide how the service should behave when they are slow or unavailable. Define thresholds that reflect user impact. Separate urgent alerts needing an immediate response from issues that can be reviewed during normal working hours. Assign coverage and escalation according to the service's needs.</p>
+<p>Logs should record enough to investigate an incident: the action, time and time zone, outcome, and a limited correlation reference. Do not record passwords, access tokens, raw session tokens, identity documents, or unnecessary personal information. A user identifier may still identify a person; pseudonymization does not automatically make data anonymous. Restrict log access and retention. See the <a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html">OWASP logging guidance</a>.</p>
+<h2 id="a5-incident-response-and-recovery">A5 Incident Response and Recovery</h2>
+<p><a id="a5"></a></p>
+<p>Keep an incident runbook: instructions for declaring an incident, assigning roles, protecting evidence, restoring service, and communicating with staff and affected users. Agree with legal and data protection staff on applicable reporting duties and deadlines.</p>
+<p>For an outage, confirm the affected tasks, assess recent changes, and use the recovery procedure appropriate to the failure. Verify that the service works for users before closing the incident. For suspected unauthorized access, containment and investigation may be needed alongside service restoration. A rollback alone does not address stolen credentials or exposed data.</p>
+<p><strong>Illustrative example.</strong> After a change to document validation, application submissions fail. Monitoring alerts the response owner. The team confirms the failing task, checks whether restoring the previous version is safe, restores service, verifies submissions, and informs support staff. It then investigates the defect in a test environment and records follow-up work. This is a teaching scenario, not a reported incident or a guaranteed recovery time.</p>
+<p>After significant incidents, review what happened and what would reduce the chance or impact of recurrence. Assign owners and dates to follow-up work. Choose review and exercise intervals according to the service's risk and responsibilities; <a href="open-questions.html#q08">AUTHOR Q08</a> remains open.</p>
+<p>Agree on the <strong>recovery time objective (RTO)</strong>, the target time to restore service, and <strong>recovery point objective (RPO)</strong>, the amount of recent data loss the service can tolerate, expressed as time. Test the complete recovery process against these targets.</p>
+<p>Keep protected backups separate from the risks affecting the live system. The 3-2-1 approach—three copies, two storage types, one off-site—is a useful planning pattern, not proof of recoverability. Another region alone does not protect against an attacker with credentials that can delete all copies. CISA recommends offline, encrypted backups and regular recovery testing. <a href="https://www.cisa.gov/sites/default/files/2025-03/StopRansomware-Guide%20508.pdf">CISA StopRansomware Guide</a>.</p>
+<h2 id="a6-authentication-and-access">A6 Authentication and Access</h2>
+<p><a id="a6"></a></p>
+<p>Require multi-factor authentication for ordinary staff and administrator access, and prefer phishing-resistant methods where supported. Document and protect any emergency access arrangement. Separate the sign-in design for applicants from that for staff, taking account of shared devices, lost phones, recovery needs, and the sensitivity of the service.</p>
+<p>Email verification does not establish strong authentication. NIST SP 800-63B-4 disallows email as an out-of-band authentication method within its framework and treats telephone-network methods as restricted. Select an appropriate method and recovery process rather than presenting email as a general MFA substitute. NIST also advises against routine forced changes to personal passwords unless there is evidence of compromise. These are reference requirements, not a statement that NIST applies to every jurisdiction. <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST digital authentication guidance</a>.</p>
+<p>Assign permissions according to work responsibilities. Role-based access control groups permissions into roles such as caseworker, supervisor, or administrator. Keep routine access limited; separate and monitor elevated administrative access.</p>
+<p>Review access when a person joins, changes responsibilities, or leaves. Disable the departing person's accounts and revoke sessions, tokens, and delegated access as appropriate. Do not disable an integration merely because its former owner has left: transfer ownership, remove that person's access, and rotate exposed or shared credentials through a controlled process.</p>
+<p>Give each service account a named owner, limited permissions, and a documented purpose. Prefer managed or short-lived credentials where supported. Time-limit supplier access and review it when an engagement ends. Review human and non-human accounts at a frequency appropriate to the service, as well as after relevant changes.</p>
+<h2 id="a7-sensitive-data-and-secrets">A7 Sensitive Data and Secrets</h2>
+<p><a id="a7"></a></p>
+<p>Protect information in transit and in storage. Use HTTPS for browser access and secure authenticated connections between components. Encryption at rest helps protect stored data but does not prevent access through a compromised account with permission to read it. Check permissions as well as encryption settings.</p>
+<p>Keep secrets—such as API keys, database credentials, and encryption keys—out of source code, build artifacts, and logs. Use a managed secret store or protected runtime mechanism. Environment variables can leak through diagnostics or child processes; do not describe them as secure storage by themselves. Document creation, use, expiry, revocation, and rotation of machine credentials. Personal password policy is a separate issue. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html">OWASP secrets management guidance</a>.</p>
+<p>Collect only fields needed for a defined purpose. Specify retention by category and account for applicable records duties, legal holds, and deletion from connected systems and backups. Agree on the lawful process with the responsible staff; no single retention period fits all services.</p>
+<p><strong>Illustrative example.</strong> A review finds that uploaded documents are publicly accessible because a test configuration remained enabled. Restrict access, preserve evidence, determine the potential exposure, involve incident and data protection leads, assess notification duties, and fix the configuration and release checks. Missing access logs can limit what can be established; they do not establish that no access occurred.</p>
+<h2 id="a8-vulnerabilities-and-dependencies">A8 Vulnerabilities and Dependencies</h2>
+<p><a id="a8"></a></p>
+<p>Maintain an inventory of software and third-party services. A software bill of materials, or SBOM, identifies software components and versions. Check whether it covers the deployed service and indirect dependencies; an inventory alone does not establish exploitability or protection.</p>
+<p>Run dependency checks when code changes and on a schedule between releases. Assign an owner to assess findings. Prioritize by exposure, exploitation, impact, available mitigations, and applicable obligations. Use an emergency path where needed rather than waiting for a routine maintenance window. Record deadlines and exceptions. <a href="https://csrc.nist.gov/pubs/sp/800/40/r4/final">NIST patch-management guidance</a> describes patching as ongoing risk management. The original 24–72-hour and two-week periods are not retained as universal standards; resolve <a href="open-questions.html#q08">AUTHOR Q08</a>.</p>
+<p>Use current advice for the affected product and version. The earlier Log4Shell-style example suggested generic Java flags and environment changes; those are removed because mitigations differ by vulnerability and version. Consult the maintainer's advisory, such as <a href="https://logging.apache.org/security.html">Apache's security advisories</a>, and verify the deployed fix. If compromise is suspected, investigate it separately from patching.</p>
+<p>Publish a monitored reporting contact. Where using <code>security.txt</code>, serve it over HTTPS at <code>/.well-known/security.txt</code>, include the required Contact and Expires fields, and maintain it. Publishing the file does not itself create a response process. <a href="https://www.rfc-editor.org/rfc/rfc9116.html">RFC 9116</a>.</p>
+<p>Assess suppliers' handling of data, access, subcontractors, incidents, and exit. An audit report or certification is one input: examine its scope, date, findings, and relevance to the service. Do not treat SOC 2 reporting and ISO 27001 certification as interchangeable guarantees. See <a href="https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services">AICPA’s SOC overview</a> and <a href="https://www.iso.org/standard/27001">ISO’s description of ISO 27001</a>.</p>
+<p></p>
+<h2 id="controls-checklist">Controls Checklist</h2>
+<p>For each row, record <strong>In place</strong>, <strong>Partial</strong>, <strong>Not addressed</strong>, or <strong>Not applicable with reason</strong>. Include evidence, an owner, and an action date. Review on an agreed schedule and after material changes. The service owner and technical lead should agree which unresolved items prevent launch; this checklist does not supply an automatic approval rule.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Check</th>
+<th>Status</th>
+<th>Evidence, owner, and action date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Records</td>
+<td>Person, household, and case records are defined; correction and uncertain matching are handled</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Data exchange</td>
+<td>Purpose, fields, access, error handling, retention, and partner responsibilities are agreed</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Version control</td>
+<td>Code and non-secret configuration have a shared history; secret values are excluded</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Review</td>
+<td>Routine changes receive peer review and required checks; emergency changes are controlled and recorded</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Testing</td>
+<td>Important tasks, integrations, accessibility, and unusual cases are tested appropriately</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Test data</td>
+<td>Staging uses safe data and has suitable access controls</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Release</td>
+<td>Releases are repeatable and monitored; merging and release rules are configured as intended</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Recovery from changes</td>
+<td>A rehearsed rollback or forward-recovery plan accounts for database and external effects</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>Expected demand and peaks have been tested, including important partner dependencies</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Monitoring</td>
+<td>Alerts reflect user impact; response coverage and escalation are assigned</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Logging</td>
+<td>Logs exclude credentials and unnecessary sensitive data; access and retention are controlled</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Incident response</td>
+<td>Roles, communications, evidence handling, and applicable notification duties are documented</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Follow-up</td>
+<td>Significant incidents produce tracked corrective actions and appropriate exercises</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Staff access</td>
+<td>Sign-ins use appropriate MFA; privileged and emergency access are limited and monitored</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Applicant access</td>
+<td>Sign-in, recovery, and assisted routes have been tested with intended users</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Account lifecycle</td>
+<td>Role changes and departures trigger access review and revocation</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Service accounts</td>
+<td>Integrations have owners and limited permissions; credentials have a managed lifecycle</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Suppliers</td>
+<td>Supplier access, data practices, incident duties, support, and exit arrangements are agreed</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Encryption</td>
+<td>Relevant connections and stored data are protected; permissions are reviewed separately</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Secrets</td>
+<td>Secret values are managed outside repositories and artifacts; exposure and revocation are addressed</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Retention</td>
+<td>Collection and retention are justified and deletion is implemented under applicable duties</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Backups</td>
+<td>Protected copies are separated from live-system failure and compromise risks</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Restoration</td>
+<td>Recovery has been exercised against agreed downtime and data-loss targets</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Dependencies</td>
+<td>Deployed components are inventoried and checked for vulnerabilities and maintenance status</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Patching</td>
+<td>Findings are assessed, prioritized, assigned, and verified after treatment</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Disclosure</td>
+<td>A monitored reporting channel exists; security.txt, if used, is valid and current</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Documentation</td>
+<td>Architecture, operating instructions, responsibilities, and partner dependencies are maintained</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Continuity</td>
+<td>More than one person can perform critical work; handover and support are funded</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Tool categories and selected references are maintained in <a href="resources.html">Resources</a>, rather than repeated in each section.</p></article>
+<footer class="page-footer"><p>This is a working draft. Open decisions and missing sources are marked in the text.</p>
+<nav aria-label="Review material"><a href="open-questions.html">Author questions</a><a href="accuracy-review.html">Accuracy review</a><a href="version-history.html">Version history</a></nav></footer></main><aside class="on-this-page"><p class="nav-label">On this page</p><ul><li><a href="#contents">Contents</a></li><li><a href="#a1-records-and-exchange-between-systems">A1 Records and Exchange Between Systems</a></li><li><a href="#a2-version-control-and-review">A2 Version Control and Review</a></li><li><a href="#a3-testing-and-release">A3 Testing and Release</a></li><li><a href="#a4-performance-and-monitoring">A4 Performance and Monitoring</a></li><li><a href="#a5-incident-response-and-recovery">A5 Incident Response and Recovery</a></li><li><a href="#a6-authentication-and-access">A6 Authentication and Access</a></li><li><a href="#a7-sensitive-data-and-secrets">A7 Sensitive Data and Secrets</a></li><li><a href="#a8-vulnerabilities-and-dependencies">A8 Vulnerabilities and Dependencies</a></li><li><a href="#controls-checklist">Controls Checklist</a></li></ul></aside></div></body></html>

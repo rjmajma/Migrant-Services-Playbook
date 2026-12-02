@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examples and tools · Migrant Digital Service Playbook</title>
+<meta name="description" content="A practical guide to improving migrant services: decisions, pilots, coordination, and reliable delivery.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/styles.css">
+<script defer src="assets/site.js"></script></head>
+<body><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="index.html">Migrant Digital Service <span class="accent">Playbook</span></a>
+<nav aria-label="Quick links"><a href="glossary.html">Glossary</a><a href="plataforma.html">Examples and tools</a></nav></header>
+<div class="site-layout"><aside class="sidebar"><details class="chapter-menu" open><summary>Browse the playbook</summary>
+      <nav aria-label="Playbook"><p class="nav-label">Start here</p><a href="index.html">About this playbook</a>
+      <p class="nav-label">The nine modules</p><a href="module-1.html"><span class="chapter-no">01</span><span>Understand where services break down</span></a><a href="module-2.html"><span class="chapter-no">02</span><span>Assess readiness and set priorities</span></a><a href="module-3.html"><span class="chapter-no">03</span><span>Improve intake</span></a><a href="module-4.html"><span class="chapter-no">04</span><span>Choose a case management system</span></a><a href="module-5.html"><span class="chapter-no">05</span><span>Run a pilot and learn</span></a><a href="module-6.html"><span class="chapter-no">06</span><span>Design with service users</span></a><a href="module-7.html"><span class="chapter-no">07</span><span>Coordinate across agencies</span></a><a href="module-8.html"><span class="chapter-no">08</span><span>Decide how to expand</span></a><a href="module-9.html"><span class="chapter-no">09</span><span>Keep the service safe and reliable</span></a><p class="nav-label">Supporting material</p>
+      <a href="technical-appendix.html">Technical appendix</a><a href="glossary.html">Glossary</a><a href="resources.html">Resources</a><a href="plataforma.html" aria-current="page">Examples and tools</a>
+      <p class="nav-label">Working draft</p><a href="open-questions.html">Author questions</a></nav></details></aside>
+<main id="main" tabindex="-1"><p class="eyebrow">Supporting material <span>Working draft · December 2026</span></p>
+<article class="prose"><h1 id="example-reading-an-employment-dashboard">Example: Reading an Employment Dashboard</h1>
+<p>Plataforma is an example of software for exploring formal employment in Paraná, Brazil. Its maps and dashboards offer a way to examine patterns by place and period. This page brings together a guided illustration, a screenshot of the actual interface, and questions to ask when reviewing its source code.</p>
+<p>Use it when discussing how to read a dashboard or assess an existing analytics tool. It complements the playbook's guidance on evidence and software selection. It does not demonstrate an intake or case management workflow.</p>
+<h2 id="read-the-figures-before-using-them">Read the Figures Before Using Them</h2>
+<p>Suppose a colleague reports that employment rose over three months. Before using that statement in a planning discussion, check the activity behind the total, changes within the period, and whether records are missing.</p>
+<p>The illustration below uses synthetic data created for the playbook. It is separate from the Plataforma application. Use its three guided views:</p>
+<ol>
+<li><strong>Three-month view:</strong> compare Maringá's hires and separations with its net change. A small net change can conceal substantial activity.</li>
+<li><strong>February view:</strong> check whether the overall increase holds in a single month.</li>
+<li><strong>Missing records:</strong> distinguish an empty result from a verified count of zero.</li>
+</ol>
+<iframe class="demo-frame" src="assets/demo.html" title="Guided dashboard example: compare totals, monthly changes, and missing records using synthetic data" loading="lazy"></iframe>
+
+<p class="demo-links"><a href="assets/demo.html">Open the guided example on its own</a></p>
+
+<h2 id="what-you-can-conclude">What You Can Conclude</h2>
+<p>In this sample, Maringá has 404 hires and 356 separations over three months: a net increase of 48. February alone has 110 hires and 142 separations: a net decrease of 32. A description of the whole period therefore needs to acknowledge variation within it.</p>
+<p>The missing-records view has no sample rows for the selected combination. Before interpreting an equivalent gap in real data, check coverage and collection. An empty result does not establish that no activity occurred.</p>
+<p>These measures describe job movements, not unique people. They do not establish why employment changed or whether a service caused it. To assess a referral program, you would also need defined participant outcomes and evidence about the referral process. This is the distinction behind the service-performance questions in <a href="module-1.html#14-limited-visibility-into-system-performance">Module 1</a>.</p>
+<h2 id="assess-the-source-code">Assess the Source Code</h2>
+<p>The <a href="https://github.com/gutsiak-tech/plataforma">public repository</a> is useful for a different task: examining what it would take to run and maintain an analytics tool. It is not a case management product recommendation.</p>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Review question</th>
+<th>What to examine</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Does it answer the intended question?</td>
+<td>Compare the available measures and filters with the decisions your team needs to make.</td>
+</tr>
+<tr>
+<td>Can the team obtain the required data?</td>
+<td>Read the data prerequisites. The full processed dataset is not included in the repository.</td>
+</tr>
+<tr>
+<td>Can the team reuse the code?</td>
+<td>Confirm the license and intended reuse terms with the maintainer; public visibility alone does not establish permission.</td>
+</tr>
+<tr>
+<td>What would operating it involve?</td>
+<td>Review setup instructions and software dependencies, and identify who would host it, resolve failures, and update it.</td>
+</tr>
+<tr>
+<td>Are the data definitions clear?</td>
+<td>Ask a developer to trace a displayed measure back to its data fields and check how missing values are handled.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use these questions alongside <a href="module-4.html#43-compare-the-options">Module 4's comparison of software options</a>. Developers can use the <a href="technical-appendix.html#a2">technical appendix</a> to connect code inspection with implementation review.</p>
+<h2 id="what-plataforma-looks-like">What Plataforma Looks Like</h2>
+<p>This is a screenshot of the actual frontend from the public repository, run locally. The displayed values are synthetic demonstration data, including additional sample responses supplied for this preview. Data-source labels were changed to identify the values as simulated.</p>
+<figure>
+<a href="assets/plataforma-demo.png"><img src="assets/plataforma-demo.png" width="1440" height="1470" loading="lazy" alt="Actual Plataforma dashboard in Portuguese, shown with synthetic data: month and state filters, employment and salary measures, and bar charts by country and municipality. A banner labels the view as a local demonstration, not published results."></a>
+<figcaption>Plataforma’s interface, captured locally on 2 December 2026. All displayed figures are illustrative. Select the image to view it at full size.</figcaption>
+</figure>
+
+<p><a href="https://github.com/gutsiak-tech/plataforma">View the Plataforma repository</a> · <a href="https://github.com/gutsiak-tech/plataforma/tree/5e518969643450355377807dfaf9d367dab5acf3/services/web-frontend">View the frontend at the captured revision</a></p>
+<p>The screenshot shows the application’s interface; it does not demonstrate production readiness or measured impact. The playbook demonstration runs entirely in the browser and does not connect to Plataforma or collect information about visitors.</p>
+<blockquote class="author-note"><p><strong>AUTHOR Q07 — Confirm the project credit, how to describe our team's contribution, and the preferred public demonstration link.</strong> The local screenshot and playbook illustration are available now. A publicly hosted version of the full platform has not been confirmed. <a href="open-questions.html#q07">Resolve Q07</a>.</p>
+</blockquote></article>
+<footer class="page-footer"><p>This is a working draft. Open decisions and missing sources are marked in the text.</p>
+<nav aria-label="Review material"><a href="open-questions.html">Author questions</a><a href="accuracy-review.html">Accuracy review</a><a href="version-history.html">Version history</a></nav></footer></main><aside class="on-this-page"><p class="nav-label">On this page</p><ul><li><a href="#read-the-figures-before-using-them">Read the Figures Before Using Them</a></li><li><a href="#what-you-can-conclude">What You Can Conclude</a></li><li><a href="#assess-the-source-code">Assess the Source Code</a></li><li><a href="#what-plataforma-looks-like">What Plataforma Looks Like</a></li></ul></aside></div></body></html>

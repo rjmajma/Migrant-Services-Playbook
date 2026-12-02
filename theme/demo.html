@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Employment dashboard · Playbook demonstration</title><link rel="stylesheet" href="demo.css"><script defer src="demo.js"></script></head>
+<body><main class="demo">
+<p class="sample-label">Interactive illustration · synthetic data</p>
+<h1>Read beyond the total</h1><p class="intro">Before using a three-month employment figure, check the monthly pattern and whether records are missing. Every number here is made up for this demonstration.</p>
+<section class="guided-views" aria-labelledby="guided-title"><h2 id="guided-title">Follow the example</h2><div class="guide-buttons"><button type="button" data-view="total" aria-pressed="false">1. Three-month view</button><button type="button" data-view="month" aria-pressed="false">2. February view</button><button type="button" data-view="missing" aria-pressed="false">3. Missing records</button></div><p id="view-prompt" role="status">Start with the three-month view for Maringá. Compare hires and job separations with their net change.</p></section>
+<noscript><p>This interactive illustration needs JavaScript. The surrounding playbook and Plataforma screenshot remain available without it.</p></noscript>
+<form id="filters"><div><label for="month">Month</label><select id="month"><option value="all">All three months</option><option value="2025-01">January 2025</option><option value="2025-02">February 2025</option><option value="2025-03">March 2025</option></select></div>
+<div><label for="city">Municipality</label><select id="city"><option value="all">All municipalities</option><option>Curitiba</option><option>Londrina</option><option>Maringá</option></select></div>
+<div><label for="country">Country of origin</label><select id="country"><option value="all">All countries</option><option>Argentina</option><option>Haiti</option><option>Paraguay</option><option>Venezuela</option></select></div>
+<button type="reset" class="reset">Reset filters</button></form>
+<p id="selection" class="selection" role="status" aria-live="polite" aria-atomic="true"></p>
+<div class="measures"><div><span>Hires</span><strong id="hires">—</strong></div><div><span>Job separations</span><strong id="separations">—</strong></div><div><span>Net change</span><strong id="net">—</strong></div></div>
+<p class="definition">Net change = hires minus job separations. These are counts of job movements, not unique people.</p>
+<fieldset class="metric"><legend>What would you like to compare?</legend><div><button type="button" data-metric="net" aria-pressed="true">Net change</button><button type="button" data-metric="hires" aria-pressed="false">Hires</button><button type="button" data-metric="separations" aria-pressed="false">Job separations</button></div></fieldset>
+<div id="empty" hidden><h2>No sample records match</h2><p>This filter combination has no rows in the demonstration dataset. It does not establish that no activity occurred.</p><button type="button" id="empty-reset">Reset filters</button></div>
+<p id="scale-note" class="definition"></p>
+<div id="charts" class="charts"><section><h2>By municipality</h2><p class="chart-subtitle" id="city-subtitle"></p><div id="city-chart"></div></section><section><h2>By country of origin</h2><p class="chart-subtitle" id="country-subtitle"></p><div id="country-chart"></div></section></div>
+<details id="data-details"><summary>View the figures behind the charts</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Filtered demonstration data"><table><caption>Filtered totals by municipality and country of origin</caption><thead><tr><th scope="col">Municipality</th><th scope="col">Country</th><th scope="col">Hires</th><th scope="col">Separations</th><th scope="col">Net change</th></tr></thead><tbody id="data-rows"></tbody></table></div><button type="button" id="download">Download filtered sample data</button></details>
+<p class="footnote">Built for this playbook to illustrate dashboard interactions. This is not the live Plataforma application or its dataset. No information is sent to a server.</p>
+</main></body></html>

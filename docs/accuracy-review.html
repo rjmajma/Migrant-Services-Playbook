@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accuracy review · Migrant Digital Service Playbook</title>
+<meta name="description" content="A practical guide to improving migrant services: decisions, pilots, coordination, and reliable delivery.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/styles.css">
+<script defer src="assets/site.js"></script></head>
+<body><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="index.html">Migrant Digital Service <span class="accent">Playbook</span></a>
+<nav aria-label="Quick links"><a href="glossary.html">Glossary</a><a href="plataforma.html">Examples and tools</a></nav></header>
+<div class="site-layout"><aside class="sidebar"><details class="chapter-menu" open><summary>Browse the playbook</summary>
+      <nav aria-label="Playbook"><p class="nav-label">Start here</p><a href="index.html">About this playbook</a>
+      <p class="nav-label">The nine modules</p><a href="module-1.html"><span class="chapter-no">01</span><span>Understand where services break down</span></a><a href="module-2.html"><span class="chapter-no">02</span><span>Assess readiness and set priorities</span></a><a href="module-3.html"><span class="chapter-no">03</span><span>Improve intake</span></a><a href="module-4.html"><span class="chapter-no">04</span><span>Choose a case management system</span></a><a href="module-5.html"><span class="chapter-no">05</span><span>Run a pilot and learn</span></a><a href="module-6.html"><span class="chapter-no">06</span><span>Design with service users</span></a><a href="module-7.html"><span class="chapter-no">07</span><span>Coordinate across agencies</span></a><a href="module-8.html"><span class="chapter-no">08</span><span>Decide how to expand</span></a><a href="module-9.html"><span class="chapter-no">09</span><span>Keep the service safe and reliable</span></a><p class="nav-label">Supporting material</p>
+      <a href="technical-appendix.html">Technical appendix</a><a href="glossary.html">Glossary</a><a href="resources.html">Resources</a><a href="plataforma.html">Examples and tools</a>
+      <p class="nav-label">Working draft</p><a href="open-questions.html">Author questions</a></nav></details></aside>
+<main id="main" tabindex="-1"><p class="eyebrow">Editorial review <span>Working draft · December 2026</span></p>
+<article class="prose"><h1 id="accuracy-review">Accuracy Review</h1>
+<p>Completed 2 December 2026 against the supplied Master Draft. The review addressed consequential factual and technical claims, internal contradictions, numerical examples, and the sources retained in the revision. It did not verify unpublished project results or the missing Bogotá interview. Those are explicitly assigned to the author.</p>
+<h2 id="corrections-applied">Corrections Applied</h2>
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Original issue</th>
+<th>Change in the revised draft</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fixed-price contracts described as incompatible with agile</td>
+<td>Replaced with a choice of pricing arrangements appropriate to scope, risk, and local rules</td>
+<td><a href="https://assets.publishing.service.gov.uk/media/648c3c98103ca6001303a097/Contracting_for_Agile_Guidance_Note.pdf">UK guidance</a>, section 3, explicitly includes fixed-price agile contracts</td>
+</tr>
+<tr>
+<td>“90-day pilot sprint” and Scrum shorthand</td>
+<td>Pilot now contains shorter work cycles; clarified that Scrum sprints are one month or less</td>
+<td><a href="https://scrumguides.org/scrum-guide.html">Scrum Guide</a></td>
+</tr>
+<tr>
+<td>Routine changes to personal passwords mixed with rotation of software credentials</td>
+<td>Separated personal password policy from machine-credential management</td>
+<td><a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST authentication guidance</a> and <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html">OWASP secrets guidance</a></td>
+</tr>
+<tr>
+<td>Email presented as a general compromise for authentication</td>
+<td>Removed that recommendation and identified the NIST framework's restriction</td>
+<td><a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST SP 800-63B-4</a></td>
+</tr>
+<tr>
+<td>User/session identifiers described as non-personal information</td>
+<td>Removed that assurance; clarified logging risks and exclusion of session tokens</td>
+<td><a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html">OWASP logging guidance</a></td>
+</tr>
+<tr>
+<td>Environment variables presented as sufficient protection; checklist could imply committing their values</td>
+<td>Secret values excluded; runtime delivery and exposure risks clarified</td>
+<td><a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html">OWASP secrets guidance</a></td>
+</tr>
+<tr>
+<td>CI/CD described as automatically blocking all failed changes</td>
+<td>Distinguished delivery from deployment and made enforcement conditional on configuration</td>
+<td><a href="https://docs.github.com/en/actions/get-started/understand-github-actions">GitHub Actions documentation</a></td>
+</tr>
+<tr>
+<td>Every deployment assumed reversible within 30 minutes</td>
+<td>Recovery now accounts for database and external effects; timing is service-specific</td>
+<td><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/ops04.html">AWS deployment guidance</a> and <a href="https://aws.amazon.com/blogs/database/part-4-build-resilient-applications-with-amazon-dynamodb-global-tables/">rollback discussion</a></td>
+</tr>
+<tr>
+<td>Separate cloud region treated as sufficient backup separation</td>
+<td>Added protection from shared failure and compromise; emphasized recovery exercises</td>
+<td><a href="https://www.cisa.gov/sites/default/files/2025-03/StopRansomware-Guide%20508.pdf">CISA guide</a>, official indexed excerpt; full direct retrieval unavailable</td>
+</tr>
+<tr>
+<td>Universal patching deadlines and review intervals</td>
+<td>Replaced with risk-based prioritization and explicit author decision on service targets</td>
+<td><a href="https://csrc.nist.gov/pubs/sp/800/40/r4/final">NIST patch-management guidance</a></td>
+</tr>
+<tr>
+<td>Generic Log4Shell mitigation steps</td>
+<td>Removed specific flags and environment changes; use the current advisory for the affected version</td>
+<td><a href="https://logging.apache.org/security.html">Apache advisories</a></td>
+</tr>
+<tr>
+<td>Incomplete security.txt description</td>
+<td>Added required Contact and Expires fields, HTTPS, and maintained reporting process</td>
+<td><a href="https://www.rfc-editor.org/rfc/rfc9116.html">RFC 9116</a></td>
+</tr>
+<tr>
+<td>SOC 2 and ISO 27001 treated as equivalent certifications</td>
+<td>Distinguished reports from certification and required review of scope and relevance</td>
+<td><a href="https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services">AICPA</a>, <a href="https://www.iso.org/standard/27001">ISO</a></td>
+</tr>
+<tr>
+<td>Opsgenie listed as a tool for new adoption</td>
+<td>Removed the product catalog from the main text and did not carry this recommendation into resources</td>
+<td><a href="https://www.atlassian.com/licensing/opsgenie">Atlassian</a>: new sales ended 4 June 2025; support ends 5 April 2027</td>
+</tr>
+<tr>
+<td>Case-management options presented as mutually exclusive categories</td>
+<td>Explained that license, hosting, and support arrangements overlap; narrowed examples</td>
+<td><a href="https://www.primero.org/">Primero</a>, <a href="https://dhis2.org/tracker/">DHIS2 Tracker</a></td>
+</tr>
+<tr>
+<td>File exchange described as low-risk</td>
+<td>Removed the blanket claim; compare access, exposure, transfer, and retention controls</td>
+<td>Technical review of the stated design assumptions; no exchange method alone establishes safety</td>
+</tr>
+<tr>
+<td>Data-sharing approval and policy interpretation assigned universally to a coalition</td>
+<td>Marked example responsibilities and asked the author to confirm actual authority</td>
+<td>Jurisdiction-dependent; Q06 remains open rather than asserting legal advice</td>
+</tr>
+<tr>
+<td>Majority readiness treated as a sufficient decision rule</td>
+<td>Removed the implied approval; marked the decision rule for the author</td>
+<td>Internal reasoning gap; Q01 remains open</td>
+</tr>
+<tr>
+<td>Before-and-after metrics implied causation</td>
+<td>Added consideration of staffing, demand, policy, and case mix</td>
+<td>Measurement clarification; no causal evidence supplied for the examples</td>
+</tr>
+<tr>
+<td>Precise case-study results without sources</td>
+<td>Marked the cases and figures pending verification; did not invent citations or relabel them as fictional</td>
+<td>Q02–Q04</td>
+</tr>
+<tr>
+<td>Committees dismissed while offered later as a governance model</td>
+<td>Reframed around authority, responsibilities, and follow-through</td>
+<td>Internal contradiction corrected</td>
+</tr>
+<tr>
+<td>Open-source status could be inferred from a public repository</td>
+<td>Plataforma described as a public repository, with licensing left to confirm</td>
+<td>Repository metadata and the <a href="https://opensource.org/osd">Open Source Definition</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="plataforma-check">Plataforma Check</h2>
+<p>The <a href="https://github.com/gutsiak-tech/plataforma">repository</a> was reviewed through its README, file listing, and GitHub metadata. It describes a prototype focused on municipal labor-market data and notes that the full processed dataset is separate. No homepage or license was identified in the checked metadata. The platform was not installed or run; no claim about production readiness, security, migration outcomes, or demonstrated program impact has been added.</p>
+<h2 id="remaining-limits">Remaining Limits</h2>
+<ul>
+<li>Figures and field results in Q02–Q04 require the author's evidence.</li>
+<li>The Bogotá case needs the later version and source reconciliation before a substantive accuracy review can be completed. The older case has not been merged.</li>
+<li>Country-specific procurement and privacy obligations remain with Q06.</li>
+<li>Product pricing, free tiers, and long vendor lists were removed rather than carried forward as verified recommendations.</li>
+<li>Selected public links were inspected, but access failures are distinguished from broken links. The CISA direct retrieval limitation is recorded in Resources; the old generic UNHCR link was replaced with an accessible, specifically labeled privacy-notice example.</li>
+</ul>
+<p>The <a href="open-questions.html">open-question list</a> separates these unresolved matters from corrections already applied.</p>
+<h2 id="added-software-examples-checked-2-december-2026">Added Software Examples — Checked 2 December 2026</h2>
+<p>Module 4 now compares three established open-source projects by their documented purposes, rather than ranking their suitability for migrant services. The descriptions were checked against <a href="https://www.primero.org/">Primero's product page</a>, <a href="https://www.primero.org/technology">its open-source information</a>, <a href="https://dhis2.org/tracker/">DHIS2's Tracker overview</a>, <a href="https://civicrm.org/about">CiviCRM's project information</a>, and <a href="https://docs.civicrm.org/user/en/latest/case-management/what-is-civicase/">the CiviCase guide</a>. These are capability examples, not deployment assessments. Primero's <a href="https://www.primero.org/about-us">support information</a> distinguishes code availability from access arrangements for specialist configurations. No adoption counts or comparative popularity ranking are asserted.</p></article>
+<footer class="page-footer"><p>This is a working draft. Open decisions and missing sources are marked in the text.</p>
+<nav aria-label="Review material"><a href="open-questions.html">Author questions</a><a href="accuracy-review.html" aria-current="page">Accuracy review</a><a href="version-history.html">Version history</a></nav></footer></main><aside class="on-this-page"><p class="nav-label">On this page</p><ul><li><a href="#corrections-applied">Corrections Applied</a></li><li><a href="#plataforma-check">Plataforma Check</a></li><li><a href="#remaining-limits">Remaining Limits</a></li><li><a href="#added-software-examples-checked-2-december-2026">Added Software Examples — Checked 2 December 2026</a></li></ul></aside></div></body></html>
