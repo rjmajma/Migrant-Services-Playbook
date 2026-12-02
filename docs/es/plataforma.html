@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ejemplos y herramientas · Guía de Servicios Digitales para Personas Migrantes</title>
+<meta name="description" content="Una guía práctica para mejorar los servicios para personas migrantes: decisiones, pilotos, coordinación y servicios confiables.">
+<link rel="alternate" hreflang="en" href="../plataforma.html"><link rel="alternate" hreflang="es" href="plataforma.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/styles.css">
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip-link" href="#main">Ir al contenido</a>
+<header class="site-header"><a class="brand" href="index.html">Guía de Servicios Digitales <span class="accent">para Personas Migrantes</span></a>
+<nav aria-label="Accesos rápidos"><a href="glossary.html">Glosario</a><a href="plataforma.html">Ejemplos y herramientas</a><span class="lang-switch"><span class="lang-current" aria-hidden="true">ES</span><a href="../plataforma.html" hreflang="en" lang="en"><span aria-hidden="true">EN</span><span class="visually-hidden">View in English</span></a></span></nav></header>
+<div class="site-layout"><aside class="sidebar"><details class="chapter-menu" open><summary>Explorar la guía</summary>
+      <nav aria-label="Guía"><p class="nav-label">Empieza aquí</p><a href="index.html">Acerca de esta guía</a>
+      <p class="nav-label">Los nueve módulos</p><a href="module-1.html"><span class="chapter-no">01</span><span>Entender dónde fallan los servicios</span></a><a href="module-2.html"><span class="chapter-no">02</span><span>Evaluar la preparación y fijar prioridades</span></a><a href="module-3.html"><span class="chapter-no">03</span><span>Mejorar el registro inicial</span></a><a href="module-4.html"><span class="chapter-no">04</span><span>Elegir un sistema de gestión de casos</span></a><a href="module-5.html"><span class="chapter-no">05</span><span>Hacer un piloto y aprender</span></a><a href="module-6.html"><span class="chapter-no">06</span><span>Diseñar con las personas usuarias</span></a><a href="module-7.html"><span class="chapter-no">07</span><span>Coordinar entre instituciones</span></a><a href="module-8.html"><span class="chapter-no">08</span><span>Decidir cómo ampliar</span></a><a href="module-9.html"><span class="chapter-no">09</span><span>Mantener el servicio seguro y confiable</span></a><p class="nav-label">Material de apoyo</p>
+      <a href="technical-appendix.html">Anexo técnico</a><a href="glossary.html">Glosario</a><a href="resources.html">Recursos</a><a href="plataforma.html" aria-current="page">Ejemplos y herramientas</a>
+      <p class="nav-label">Borrador de trabajo</p><a href="open-questions.html">Preguntas para el autor</a></nav></details></aside>
+<main id="main" tabindex="-1"><p class="eyebrow">Material de apoyo <span>Borrador de trabajo · diciembre de 2026</span></p>
+<article class="prose"><h1 id="ejemplo-como-leer-un-tablero-de-empleo">Ejemplo: cómo leer un tablero de empleo</h1>
+<p>Plataforma es un ejemplo de software para explorar el empleo formal en Paraná, Brasil. Sus mapas y tableros permiten examinar patrones por lugar y periodo. Esta página reúne una ilustración guiada, una captura de la interfaz real y preguntas que conviene hacer al revisar su código fuente.</p>
+<p>Úsala para conversar sobre cómo leer un tablero o evaluar una herramienta de análisis existente. Complementa las orientaciones de la guía sobre evidencia y selección de software. No muestra un proceso de registro inicial ni de gestión de casos.</p>
+<h2 id="lee-las-cifras-antes-de-usarlas">Lee las cifras antes de usarlas</h2>
+<p>Supón que una colega reporta que el empleo subió en tres meses. Antes de usar esa afirmación en una conversación de planeación, revisa la actividad detrás del total, los cambios dentro del periodo y si faltan registros.</p>
+<p>La ilustración de abajo usa datos sintéticos creados para la guía. Es independiente de la aplicación Plataforma. Usa sus tres vistas guiadas:</p>
+<ol>
+<li><strong>Vista de tres meses:</strong> compara las contrataciones y las bajas de Maringá con su cambio neto. Un cambio neto pequeño puede ocultar mucha actividad.</li>
+<li><strong>Vista de febrero:</strong> revisa si el aumento general se sostiene en un solo mes.</li>
+<li><strong>Registros faltantes:</strong> distingue un resultado vacío de un conteo verificado de cero.</li>
+</ol>
+<iframe class="demo-frame" src="../assets/demo.es.html" title="Ejemplo guiado de tablero: compara totales, cambios mensuales y registros faltantes con datos sintéticos" loading="lazy"></iframe>
+
+<p class="demo-links"><a href="../assets/demo.es.html">Abrir el ejemplo guiado por separado</a></p>
+
+<h2 id="que-se-puede-concluir">Qué se puede concluir</h2>
+<p>En esta muestra, Maringá tiene 404 contrataciones y 356 bajas en tres meses: un aumento neto de 48. Solo febrero tiene 110 contrataciones y 142 bajas: una caída neta de 32. Por lo tanto, una descripción del periodo completo tiene que reconocer la variación que hay dentro de él.</p>
+<p>La vista de registros faltantes no tiene filas de muestra para la combinación seleccionada. Antes de interpretar un vacío equivalente en datos reales, revisa la cobertura y la forma de recolección. Un resultado vacío no demuestra que no hubo actividad.</p>
+<p>Estas medidas describen movimientos de empleo, no personas únicas. No explican por qué cambió el empleo ni si un servicio lo provocó. Para evaluar un programa de derivación también se necesitarían resultados definidos para las personas participantes y evidencia sobre el proceso de derivación. Esa es la distinción detrás de las preguntas sobre el desempeño del servicio en el <a href="module-1.html#14-poca-visibilidad-sobre-el-desempeno-del-sistema">Módulo 1</a>.</p>
+<h2 id="evalua-el-codigo-fuente">Evalúa el código fuente</h2>
+<p>El <a href="https://github.com/gutsiak-tech/plataforma">repositorio público</a> sirve para otra tarea: examinar lo que haría falta para operar y mantener una herramienta de análisis. No es una recomendación de producto de gestión de casos.</p>
+<div class="table-scroll" role="region" aria-label="Tabla desplazable" tabindex="0"><table>
+<thead>
+<tr>
+<th>Pregunta de revisión</th>
+<th>Qué examinar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Responde la pregunta que nos interesa?</td>
+<td>Compara los indicadores y filtros disponibles con las decisiones que tu equipo necesita tomar.</td>
+</tr>
+<tr>
+<td>¿El equipo puede obtener los datos necesarios?</td>
+<td>Lee los requisitos de datos. El conjunto de datos procesado completo no está incluido en el repositorio.</td>
+</tr>
+<tr>
+<td>¿El equipo puede reutilizar el código?</td>
+<td>Confirma la licencia y las condiciones de reutilización con quien mantiene el proyecto; que el código sea público no basta para tener permiso.</td>
+</tr>
+<tr>
+<td>¿Qué implicaría operarlo?</td>
+<td>Revisa las instrucciones de instalación y las dependencias de software, e identifica quién lo alojaría, resolvería fallas y lo actualizaría.</td>
+</tr>
+<tr>
+<td>¿Las definiciones de los datos son claras?</td>
+<td>Pide a una persona desarrolladora que rastree un indicador que se muestra hasta sus campos de datos y que revise cómo se manejan los valores faltantes.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Usa estas preguntas junto con la <a href="module-4.html#43-compara-las-opciones">comparación de opciones de software del Módulo 4</a>. Las personas desarrolladoras pueden usar el <a href="technical-appendix.html#a2">anexo técnico</a> para conectar la inspección del código con la revisión de la implementación.</p>
+<h2 id="como-se-ve-plataforma">Cómo se ve Plataforma</h2>
+<p>Esta es una captura del frontend real del repositorio público, ejecutado localmente. Los valores que se muestran son datos sintéticos de demostración, incluidas respuestas de muestra adicionales preparadas para esta vista previa. Las etiquetas de fuente de datos se modificaron para identificar los valores como simulados.</p>
+<figure>
+<a href="../assets/plataforma-demo.png"><img src="../assets/plataforma-demo.png" width="1440" height="1470" loading="lazy" alt="Tablero real de Plataforma en portugués, con datos sintéticos: filtros de mes y estado, indicadores de empleo y salario, y gráficas de barras por país y municipio. Un aviso indica que la vista es una demostración local y no resultados publicados."></a>
+<figcaption>Interfaz de Plataforma, capturada localmente el 2 de diciembre de 2026. Todas las cifras son ilustrativas. Selecciona la imagen para verla en tamaño completo.</figcaption>
+</figure>
+
+<p><a href="https://github.com/gutsiak-tech/plataforma">Ver el repositorio de Plataforma</a> · <a href="https://github.com/gutsiak-tech/plataforma/tree/5e518969643450355377807dfaf9d367dab5acf3/services/web-frontend">Ver el frontend en la revisión capturada</a></p>
+<p>La captura muestra la interfaz de la aplicación; no demuestra que esté lista para producción ni que tenga un impacto medido. La demostración de la guía funciona por completo en el navegador, no se conecta a Plataforma y no recoge información sobre quienes la visitan.</p>
+<blockquote class="author-note"><p><strong>AUTOR P07 — Confirmar el crédito del proyecto, cómo describir la contribución de nuestro equipo y el enlace público preferido para la demostración.</strong> La captura local y la ilustración de la guía ya están disponibles. No se ha confirmado una versión pública alojada de la plataforma completa. <a href="open-questions.html#q07">Resolver P07</a>.</p>
+</blockquote></article>
+<footer class="page-footer"><p>Este es un borrador de trabajo. Las decisiones abiertas y las fuentes faltantes están marcadas en el texto.</p>
+<nav aria-label="Material de revisión"><a href="open-questions.html">Preguntas para el autor</a><a href="accuracy-review.html">Revisión de exactitud</a><a href="version-history.html">Historial de versiones</a></nav></footer></main><aside class="on-this-page"><p class="nav-label">En esta página</p><ul><li><a href="#lee-las-cifras-antes-de-usarlas">Lee las cifras antes de usarlas</a></li><li><a href="#que-se-puede-concluir">Qué se puede concluir</a></li><li><a href="#evalua-el-codigo-fuente">Evalúa el código fuente</a></li><li><a href="#como-se-ve-plataforma">Cómo se ve Plataforma</a></li></ul></aside></div></body></html>

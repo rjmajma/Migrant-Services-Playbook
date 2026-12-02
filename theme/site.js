@@ -18,7 +18,9 @@
       const query = input.value.trim().toLocaleLowerCase();
       let visible = 0;
       rows.forEach(row => { row.hidden = !row.textContent.toLocaleLowerCase().includes(query); if (!row.hidden) visible++; });
-      count.textContent = `${visible} of ${rows.length} terms shown`;
+      count.textContent = document.documentElement.lang === 'es'
+        ? `${visible} de ${rows.length} términos`
+        : `${visible} of ${rows.length} terms shown`;
     };
     input.addEventListener('input', filter); filter();
   }

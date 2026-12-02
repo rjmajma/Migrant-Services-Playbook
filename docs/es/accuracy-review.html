@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisión de exactitud · Guía de Servicios Digitales para Personas Migrantes</title>
+<meta name="description" content="Una guía práctica para mejorar los servicios para personas migrantes: decisiones, pilotos, coordinación y servicios confiables.">
+<link rel="alternate" hreflang="en" href="../accuracy-review.html"><link rel="alternate" hreflang="es" href="accuracy-review.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/styles.css">
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip-link" href="#main">Ir al contenido</a>
+<header class="site-header"><a class="brand" href="index.html">Guía de Servicios Digitales <span class="accent">para Personas Migrantes</span></a>
+<nav aria-label="Accesos rápidos"><a href="glossary.html">Glosario</a><a href="plataforma.html">Ejemplos y herramientas</a><span class="lang-switch"><span class="lang-current" aria-hidden="true">ES</span><a href="../accuracy-review.html" hreflang="en" lang="en"><span aria-hidden="true">EN</span><span class="visually-hidden">View in English</span></a></span></nav></header>
+<div class="site-layout"><aside class="sidebar"><details class="chapter-menu" open><summary>Explorar la guía</summary>
+      <nav aria-label="Guía"><p class="nav-label">Empieza aquí</p><a href="index.html">Acerca de esta guía</a>
+      <p class="nav-label">Los nueve módulos</p><a href="module-1.html"><span class="chapter-no">01</span><span>Entender dónde fallan los servicios</span></a><a href="module-2.html"><span class="chapter-no">02</span><span>Evaluar la preparación y fijar prioridades</span></a><a href="module-3.html"><span class="chapter-no">03</span><span>Mejorar el registro inicial</span></a><a href="module-4.html"><span class="chapter-no">04</span><span>Elegir un sistema de gestión de casos</span></a><a href="module-5.html"><span class="chapter-no">05</span><span>Hacer un piloto y aprender</span></a><a href="module-6.html"><span class="chapter-no">06</span><span>Diseñar con las personas usuarias</span></a><a href="module-7.html"><span class="chapter-no">07</span><span>Coordinar entre instituciones</span></a><a href="module-8.html"><span class="chapter-no">08</span><span>Decidir cómo ampliar</span></a><a href="module-9.html"><span class="chapter-no">09</span><span>Mantener el servicio seguro y confiable</span></a><p class="nav-label">Material de apoyo</p>
+      <a href="technical-appendix.html">Anexo técnico</a><a href="glossary.html">Glosario</a><a href="resources.html">Recursos</a><a href="plataforma.html">Ejemplos y herramientas</a>
+      <p class="nav-label">Borrador de trabajo</p><a href="open-questions.html">Preguntas para el autor</a></nav></details></aside>
+<main id="main" tabindex="-1"><p class="eyebrow">Revisión editorial <span>Borrador de trabajo · diciembre de 2026</span></p>
+<article class="prose"><h1 id="revision-de-exactitud">Revisión de exactitud</h1>
+<p>Realizada el 2 de diciembre de 2026 contra el borrador maestro entregado. La revisión abordó afirmaciones fácticas y técnicas con consecuencias, contradicciones internas, ejemplos numéricos y las fuentes conservadas en la revisión. No verificó resultados de proyectos no publicados ni la entrevista de Bogotá que falta; esos temas quedan asignados explícitamente al autor.</p>
+<h2 id="correcciones-aplicadas">Correcciones aplicadas</h2>
+<div class="table-scroll" role="region" aria-label="Tabla desplazable" tabindex="0"><table>
+<thead>
+<tr>
+<th>Problema original</th>
+<th>Cambio en el borrador revisado</th>
+<th>Fundamento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Se decía que los contratos a precio fijo eran incompatibles con lo ágil</td>
+<td>Se reemplazó por una elección de esquemas de precio según el alcance, el riesgo y las reglas locales</td>
+<td>La <a href="https://assets.publishing.service.gov.uk/media/648c3c98103ca6001303a097/Contracting_for_Agile_Guidance_Note.pdf">guía británica</a>, sección 3, incluye explícitamente contratos ágiles a precio fijo</td>
+</tr>
+<tr>
+<td>"Sprint de piloto de 90 días" y uso abreviado de Scrum</td>
+<td>El piloto ahora contiene ciclos de trabajo más cortos; se aclaró que los sprints de Scrum duran un mes o menos</td>
+<td><a href="https://scrumguides.org/scrum-guide.html">Guía de Scrum</a></td>
+</tr>
+<tr>
+<td>Se mezclaban los cambios rutinarios de contraseñas personales con la renovación de credenciales de software</td>
+<td>Se separó la política de contraseñas personales de la gestión de credenciales de sistemas</td>
+<td><a href="https://pages.nist.gov/800-63-4/sp800-63b.html">Guía de autenticación de NIST</a> y <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html">guía de secretos de OWASP</a></td>
+</tr>
+<tr>
+<td>El correo electrónico se presentaba como una solución intermedia general para la autenticación</td>
+<td>Se eliminó esa recomendación y se señaló la restricción del marco de NIST</td>
+<td><a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST SP 800-63B-4</a></td>
+</tr>
+<tr>
+<td>Los identificadores de usuario y de sesión se describían como información no personal</td>
+<td>Se eliminó esa afirmación; se aclararon los riesgos de los registros y la exclusión de los tokens de sesión</td>
+<td><a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html">Guía de registros de OWASP</a></td>
+</tr>
+<tr>
+<td>Las variables de entorno se presentaban como protección suficiente; la lista podía sugerir que se guardaran sus valores en el repositorio</td>
+<td>Se excluyeron los valores secretos; se aclararon los riesgos de entrega en tiempo de ejecución y de exposición</td>
+<td><a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html">Guía de secretos de OWASP</a></td>
+</tr>
+<tr>
+<td>Se decía que CI/CD bloquea automáticamente todos los cambios fallidos</td>
+<td>Se distinguió entrega de despliegue y se condicionó el bloqueo a la configuración</td>
+<td><a href="https://docs.github.com/en/actions/get-started/understand-github-actions">Documentación de GitHub Actions</a></td>
+</tr>
+<tr>
+<td>Se suponía que todo despliegue se podía revertir en 30 minutos</td>
+<td>La recuperación ahora considera los efectos en la base de datos y externos; los tiempos dependen del servicio</td>
+<td><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/ops04.html">Guía de despliegue de AWS</a> y <a href="https://aws.amazon.com/blogs/database/part-4-build-resilient-applications-with-amazon-dynamodb-global-tables/">análisis sobre reversiones</a></td>
+</tr>
+<tr>
+<td>Una región de nube separada se trataba como separación suficiente para los respaldos</td>
+<td>Se agregó la protección frente a fallas y compromisos compartidos; se enfatizaron los ejercicios de recuperación</td>
+<td><a href="https://www.cisa.gov/sites/default/files/2025-03/StopRansomware-Guide%20508.pdf">Guía de CISA</a>, extracto oficial indexado; no fue posible descargarla completa directamente</td>
+</tr>
+<tr>
+<td>Plazos universales para parches y frecuencias de revisión</td>
+<td>Se reemplazaron por una priorización basada en riesgos y una decisión explícita del autor sobre las metas del servicio</td>
+<td><a href="https://csrc.nist.gov/pubs/sp/800/40/r4/final">Guía de gestión de parches de NIST</a></td>
+</tr>
+<tr>
+<td>Pasos genéricos de mitigación de Log4Shell</td>
+<td>Se eliminaron los parámetros y cambios de entorno específicos; usar el aviso vigente para la versión afectada</td>
+<td><a href="https://logging.apache.org/security.html">Avisos de Apache</a></td>
+</tr>
+<tr>
+<td>Descripción incompleta de security.txt</td>
+<td>Se agregaron los campos obligatorios Contact y Expires, HTTPS y un proceso de reporte mantenido</td>
+<td><a href="https://www.rfc-editor.org/rfc/rfc9116.html">RFC 9116</a></td>
+</tr>
+<tr>
+<td>SOC 2 e ISO 27001 se trataban como certificaciones equivalentes</td>
+<td>Se distinguieron los informes de la certificación y se pidió revisar su alcance y pertinencia</td>
+<td><a href="https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services">AICPA</a>, <a href="https://www.iso.org/standard/27001">ISO</a></td>
+</tr>
+<tr>
+<td>Opsgenie aparecía como herramienta para adoptar</td>
+<td>Se quitó el catálogo de productos del texto principal y no se trasladó esta recomendación a los recursos</td>
+<td><a href="https://www.atlassian.com/licensing/opsgenie">Atlassian</a>: las ventas nuevas terminaron el 4 de junio de 2025; el soporte termina el 5 de abril de 2027</td>
+</tr>
+<tr>
+<td>Las opciones de gestión de casos se presentaban como categorías excluyentes</td>
+<td>Se explicó que la licencia, el alojamiento y el soporte se traslapan; se acotaron los ejemplos</td>
+<td><a href="https://www.primero.org/">Primero</a>, <a href="https://dhis2.org/tracker/">DHIS2 Tracker</a></td>
+</tr>
+<tr>
+<td>El intercambio de archivos se describía como de bajo riesgo</td>
+<td>Se eliminó la afirmación general; comparar los controles de acceso, exposición, transferencia y conservación</td>
+<td>Revisión técnica de los supuestos de diseño planteados; ningún método de intercambio garantiza seguridad por sí solo</td>
+</tr>
+<tr>
+<td>La aprobación del intercambio de datos y la interpretación de políticas se asignaban a una coalición en todos los casos</td>
+<td>Se marcaron como responsabilidades de ejemplo y se pidió al autor confirmar la autoridad real</td>
+<td>Depende de la jurisdicción; P06 sigue abierta en lugar de dar asesoría legal</td>
+</tr>
+<tr>
+<td>Tener la mayoría de las áreas listas se trataba como regla de decisión suficiente</td>
+<td>Se eliminó la aprobación implícita; se marcó la regla de decisión para el autor</td>
+<td>Hueco de razonamiento interno; P01 sigue abierta</td>
+</tr>
+<tr>
+<td>Los indicadores de antes y después sugerían causalidad</td>
+<td>Se agregó la consideración del personal, la demanda, las políticas y el tipo de casos</td>
+<td>Aclaración de medición; no se entregó evidencia causal para los ejemplos</td>
+</tr>
+<tr>
+<td>Resultados precisos de casos de estudio sin fuentes</td>
+<td>Se marcaron los casos y las cifras como pendientes de verificación; no se inventaron citas ni se reetiquetaron como ficticios</td>
+<td>P02 a P04</td>
+</tr>
+<tr>
+<td>Se descartaban los comités, pero después se ofrecían como modelo de gobernanza</td>
+<td>Se replanteó en torno a la autoridad, las responsabilidades y el seguimiento</td>
+<td>Se corrigió la contradicción interna</td>
+</tr>
+<tr>
+<td>Se podía inferir que era de código abierto a partir de un repositorio público</td>
+<td>Plataforma se describe como un repositorio público y la licencia queda por confirmar</td>
+<td>Metadatos del repositorio y la <a href="https://opensource.org/osd">Definición de código abierto</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="revision-de-plataforma">Revisión de Plataforma</h2>
+<p>El <a href="https://github.com/gutsiak-tech/plataforma">repositorio</a> se revisó a partir de su README, su lista de archivos y sus metadatos en GitHub. Describe un prototipo enfocado en datos municipales del mercado laboral y señala que el conjunto de datos procesado completo está aparte. No se identificó una página principal ni una licencia en los metadatos revisados. La plataforma no se instaló ni se ejecutó; no se agregó ninguna afirmación sobre su preparación para producción, su seguridad, resultados migratorios o impacto demostrado en programas.</p>
+<h2 id="limites-pendientes">Límites pendientes</h2>
+<ul>
+<li>Las cifras y los resultados de campo de P02 a P04 requieren la evidencia del autor.</li>
+<li>El caso de Bogotá necesita la versión posterior y la conciliación de fuentes antes de completar una revisión de exactitud a fondo. El caso anterior no se integró.</li>
+<li>Las obligaciones de compras y privacidad de cada país quedan en P06.</li>
+<li>Los precios de productos, los planes gratuitos y las listas largas de proveedores se eliminaron en lugar de conservarse como recomendaciones verificadas.</li>
+<li>Se revisaron algunos enlaces públicos, distinguiendo las fallas de acceso de los enlaces rotos. La limitación para descargar directamente la guía de CISA queda registrada en Recursos; el antiguo enlace genérico de ACNUR se reemplazó con un ejemplo accesible y claramente identificado de aviso de privacidad.</li>
+</ul>
+<p>La <a href="open-questions.html">lista de preguntas abiertas</a> separa estos temas pendientes de las correcciones ya aplicadas.</p>
+<h2 id="ejemplos-de-software-agregados-revisados-el-2-de-diciembre-de-2026">Ejemplos de software agregados (revisados el 2 de diciembre de 2026)</h2>
+<p>El Módulo 4 ahora compara tres proyectos consolidados de código abierto según sus propósitos documentados, en lugar de clasificar qué tan adecuados son para servicios a personas migrantes. Las descripciones se verificaron con la <a href="https://www.primero.org/">página de producto de Primero</a>, su <a href="https://www.primero.org/technology">información sobre código abierto</a>, la <a href="https://dhis2.org/tracker/">descripción de Tracker de DHIS2</a>, la <a href="https://civicrm.org/about">información del proyecto CiviCRM</a> y la <a href="https://docs.civicrm.org/user/en/latest/case-management/what-is-civicase/">guía de CiviCase</a>. Son ejemplos de capacidades, no evaluaciones de despliegue. La <a href="https://www.primero.org/about-us">información de soporte de Primero</a> distingue la disponibilidad del código de las condiciones de acceso a configuraciones especializadas. No se afirman cifras de adopción ni una clasificación comparativa de popularidad.</p></article>
+<footer class="page-footer"><p>Este es un borrador de trabajo. Las decisiones abiertas y las fuentes faltantes están marcadas en el texto.</p>
+<nav aria-label="Material de revisión"><a href="open-questions.html">Preguntas para el autor</a><a href="accuracy-review.html" aria-current="page">Revisión de exactitud</a><a href="version-history.html">Historial de versiones</a></nav></footer></main><aside class="on-this-page"><p class="nav-label">En esta página</p><ul><li><a href="#correcciones-aplicadas">Correcciones aplicadas</a></li><li><a href="#revision-de-plataforma">Revisión de Plataforma</a></li><li><a href="#limites-pendientes">Límites pendientes</a></li><li><a href="#ejemplos-de-software-agregados-revisados-el-2-de-diciembre-de-2026">Ejemplos de software agregados (revisados el 2 de diciembre de 2026)</a></li></ul></aside></div></body></html>

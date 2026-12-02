@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tablero de empleo · Demostración de la guía</title><link rel="stylesheet" href="demo.css"><script defer src="demo.js"></script></head>
+<body><main class="demo">
+<p class="sample-label">Ilustración interactiva · datos sintéticos</p>
+<h1>Mira más allá del total</h1><p class="intro">Antes de usar una cifra de empleo de tres meses, revisa el patrón mensual y si faltan registros. Todos los números de esta demostración son inventados.</p>
+<section class="guided-views" aria-labelledby="guided-title"><h2 id="guided-title">Sigue el ejemplo</h2><div class="guide-buttons"><button type="button" data-view="total" aria-pressed="false">1. Vista de tres meses</button><button type="button" data-view="month" aria-pressed="false">2. Vista de febrero</button><button type="button" data-view="missing" aria-pressed="false">3. Registros faltantes</button></div><p id="view-prompt" role="status">Empieza con la vista de tres meses de Maringá. Compara las contrataciones y las bajas con su cambio neto.</p></section>
+<noscript><p>Esta ilustración interactiva necesita JavaScript. La guía y la captura de Plataforma siguen disponibles sin él.</p></noscript>
+<form id="filters"><div><label for="month">Mes</label><select id="month"><option value="all">Los tres meses</option><option value="2025-01">Enero de 2025</option><option value="2025-02">Febrero de 2025</option><option value="2025-03">Marzo de 2025</option></select></div>
+<div><label for="city">Municipio</label><select id="city"><option value="all">Todos los municipios</option><option value="Curitiba">Curitiba</option><option value="Londrina">Londrina</option><option value="Maringá">Maringá</option></select></div>
+<div><label for="country">País de origen</label><select id="country"><option value="all">Todos los países</option><option value="Argentina">Argentina</option><option value="Haiti">Haití</option><option value="Paraguay">Paraguay</option><option value="Venezuela">Venezuela</option></select></div>
+<button type="reset" class="reset">Restablecer filtros</button></form>
+<p id="selection" class="selection" role="status" aria-live="polite" aria-atomic="true"></p>
+<div class="measures"><div><span>Contrataciones</span><strong id="hires">—</strong></div><div><span>Bajas</span><strong id="separations">—</strong></div><div><span>Cambio neto</span><strong id="net">—</strong></div></div>
+<p class="definition">Cambio neto = contrataciones menos bajas. Son conteos de movimientos de empleo, no de personas únicas.</p>
+<fieldset class="metric"><legend>¿Qué quieres comparar?</legend><div><button type="button" data-metric="net" aria-pressed="true">Cambio neto</button><button type="button" data-metric="hires" aria-pressed="false">Contrataciones</button><button type="button" data-metric="separations" aria-pressed="false">Bajas</button></div></fieldset>
+<div id="empty" hidden><h2>Ningún registro de muestra coincide</h2><p>Esta combinación de filtros no tiene filas en el conjunto de datos de demostración. Eso no demuestra que no haya habido actividad.</p><button type="button" id="empty-reset">Restablecer filtros</button></div>
+<p id="scale-note" class="definition"></p>
+<div id="charts" class="charts"><section><h2>Por municipio</h2><p class="chart-subtitle" id="city-subtitle"></p><div id="city-chart"></div></section><section><h2>Por país de origen</h2><p class="chart-subtitle" id="country-subtitle"></p><div id="country-chart"></div></section></div>
+<details id="data-details"><summary>Ver las cifras detrás de las gráficas</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Datos de demostración filtrados"><table><caption>Totales filtrados por municipio y país de origen</caption><thead><tr><th scope="col">Municipio</th><th scope="col">País</th><th scope="col">Contrataciones</th><th scope="col">Bajas</th><th scope="col">Cambio neto</th></tr></thead><tbody id="data-rows"></tbody></table></div><button type="button" id="download">Descargar los datos de muestra filtrados</button></details>
+<p class="footnote">Creado para esta guía para ilustrar cómo funciona un tablero. No es la aplicación Plataforma en operación ni su conjunto de datos. No se envía información a ningún servidor.</p>
+</main></body></html>
